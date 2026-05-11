@@ -278,6 +278,13 @@ fn build_v8(is_asan: bool) {
     env::var("CARGO_FEATURE_USE_CUSTOM_LIBCXX").is_ok()
   ));
 
+  // Fork: ropoctl/rusty_v8 — pin V8's i18n flag to true so prebuilt
+  // librusty_v8.a archives include Intl.* support. V8's GN default is
+  // true (v8/gni/v8.gni), but we set it explicitly here so the resulting
+  // static library is unambiguously i18n-enabled.
+  // Tracks denoland/rusty_v8#1980.
+  gn_args.push("v8_enable_i18n_support=true".to_string());
+
   let extra_args = {
     if env::var("CARGO_FEATURE_V8_ENABLE_SANDBOX").is_ok() {
       vec![

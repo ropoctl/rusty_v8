@@ -1,5 +1,40 @@
 # Rusty V8 Binding
 
+## What this fork is for
+
+This is a fork of
+[denoland/rusty_v8](https://github.com/denoland/rusty_v8) with one
+change: prebuilt static libraries are compiled with
+`v8_enable_i18n_support=true` so that `Intl.*` APIs and
+`String.prototype.localeCompare` work out of the box.
+
+V8's GN default for this flag is `true` (see `v8/gni/v8.gni`), but
+upstream's prebuilt archives end up shipping without working `Intl`
+support. This fork pins the flag explicitly in `build.rs` and
+publishes the resulting `librusty_v8.a` / `rusty_v8.lib` archives as
+GitHub release assets.
+
+### Drop-in usage
+
+Add to your project's `.cargo/config.toml`:
+
+```toml
+[env]
+RUSTY_V8_MIRROR = "https://github.com/ropoctl/rusty_v8/releases/download"
+```
+
+Then rebuild. `build.rs` will download the i18n-enabled prebuilt for
+your host/target instead of the upstream one. Your existing
+`udata_setCommonData_*` data load remains your responsibility — this
+fork only changes which compile-time flag the static lib is built
+with.
+
+See
+[denoland/rusty_v8#1980](https://github.com/denoland/rusty_v8/issues/1980)
+for the upstream discussion.
+
+---
+
 V8 Version: 14.9.207.2
 
 [![ci](https://github.com/denoland/rusty_v8/workflows/ci/badge.svg?branch=main)](https://github.com/denoland/rusty_v8/actions)

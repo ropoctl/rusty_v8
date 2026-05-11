@@ -197,6 +197,13 @@ fn build_v8(is_asan: bool) {
     gn_args.push("use_custom_libcxx=false".to_string());
   }
 
+  // Fork: ropoctl/rusty_v8 — pin V8's i18n flag to true so prebuilt
+  // librusty_v8.a archives include Intl.* support. V8's GN default is
+  // true (v8/gni/v8.gni), but we set it explicitly here so the resulting
+  // static library is unambiguously i18n-enabled.
+  // Tracks denoland/rusty_v8#1980.
+  gn_args.push("v8_enable_i18n_support=true".to_string());
+
   // Fix GN's host_cpu detection when using x86_64 bins on Apple Silicon
   if cfg!(target_os = "macos") && cfg!(target_arch = "aarch64") {
     gn_args.push("host_cpu=\"arm64\"".to_string())

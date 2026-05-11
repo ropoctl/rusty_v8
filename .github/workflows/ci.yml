@@ -222,7 +222,7 @@ jobs:
       - name: Binary publish
         uses: softprops/action-gh-release@v0.1.15
         if: >-
-          github.repository == 'denoland/rusty_v8' &&
+          (github.repository == 'denoland/rusty_v8' || github.repository == 'ropoctl/rusty_v8') &&
           startsWith(github.ref, 'refs/tags/') &&
           (matrix.config.variant == 'debug' || matrix.config.variant == 'release')
         env:
